@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/contact.css') }}?v=1.0">
+{% endblock %}
+
+{% block title %}Advertise — Power 91{% endblock %}
+
+{% block body %}
+<section class="page-hero">
+    <div class="shell">
+        <p class="eyebrow">Advertising</p>
+        <h1>Promote Your Business With Us</h1>
+        <p class="lede">Looking to promote your business, product, or service? Partner with us and reach a wider audience through our advertising opportunities.</p>
+        <p class="lede">For advertising inquiries, rates, and partnership opportunities, feel free to contact us.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="shell contact-layout">
+        <div class="form-wrap">
+            {{ form_start(form, {attr: {class: 'contact-form', novalidate: 'novalidate'}}) }}
+                {{ form_row(form.name) }}
+                {{ form_row(form.email) }}
+                {{ form_row(form.message) }}
+                <button class="play-btn" type="submit">Send advertising inquiry</button>
+            {{ form_end(form) }}
+        </div>
+        <aside class="card contact-aside">
+            <h2>Studio</h2>
+            <p>{{ studioAddress }}</p>
+            <p>Call: {{ studioLine }}</p>
+            <p>Text: {{ textLine }}</p>
+            <p>{{ studioHours }}</p>
+            <p class="muted">{{ stationCity }} · {{ timezoneLabel }} on the live player.</p>
+        </aside>
+    </div>
+</section>
+{% endblock %}

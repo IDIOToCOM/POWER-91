@@ -1,0 +1,80 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Lost and found{% endblock %}
+
+{% block admin %}
+    <header class="admin-top">
+        <div>
+            <h1>Lost and found</h1>
+            <p>Post a notice after a phone call or a walk-in. Listeners cannot add listings from the website.</p>
+        </div>
+        <a class="play-btn admin-action-btn" href="{{ path('admin_lost_found_new') }}">Add listing</a>
+    </header>
+    <article class="admin-panel" data-controller="admin-table">
+        <div class="admin-table-tools">
+            <label class="admin-table-search">
+                <input type="search" placeholder="Search listings" data-admin-table-target="query" data-action="input->admin-table#filter">
+            </label>
+            <label class="admin-table-filter">
+                <span class="visually-hidden">Type</span>
+                <select data-admin-table-target="select" data-admin-table-filter="kind" data-action="change->admin-table#filter">
+                    <option value="">Lost and found</option>
+                    <option value="lost">LOST</option>
+                    <option value="found">TURNED IN AT THE STATION</option>
+                </select>
+            </label>
+            <label class="admin-table-filter">
+                <span class="visually-hidden">Status</span>
+                <select data-admin-table-target="select" data-admin-table-filter="status" data-action="change->admin-table#filter">
+                    <option value="">All statuses</option>
+                    <option value="active">LOST</option>
+                    <option value="pickup">TURNED IN AT THE STATION</option>
+                    <option value="archived">Archived</option>
+                </select>
+            </label>
+        </div>
+        <p class="admin-table-empty" data-admin-table-target="empty" hidden>No listings match that search.</p>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Ref</th>
+                    <th>Listing</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Reported</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                    <tr data-admin-table-target="row" data-search="{{ item.reference }} {{ item.adminTitle }} {{ item.categoryLabels.en }} {{ item.area }} {{ item.description }}" data-kind="{{ item.kind }}" data-status="{{ item.status }}">
+                        <td>{{ item.reference }}</td>
+                        <td>
+                            <strong>{{ item.adminTitle }}</strong>
+                            <span class="admin-kicker">{{ item.categoryLabels.en }}</span>
+                        </td>
+                        <td>{{ item.adminKindLabel }}</td>
+                        <td>{{ item.adminStatusLabel }}</td>
+                        <td>{{ item.reportedAt|date('M j, Y g:i A') }}</td>
+                        <td>
+                            <div class="admin-row-actions">
+                                {% if item.onPublicBoard %}
+                                    <a class="admin-btn admin-btn--view" href="{{ path('lost_found') }}">View</a>
+                                {% endif %}
+                                <a class="admin-btn admin-btn--edit" href="{{ path('admin_lost_found_edit', {id: item.id}) }}">Edit</a>
+                                <form method="post" action="{{ path('admin_lost_found_delete', {id: item.id}) }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete-lost-found-' ~ item.id) }}">
+                                    <button class="admin-btn admin-btn--danger" type="submit">Remove</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6">No listings yet.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </article>
+{% endblock %}

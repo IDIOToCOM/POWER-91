@@ -1,0 +1,90 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Schedule{% endblock %}
+
+{% block admin %}
+    <header class="admin-top">
+        <div>
+            <h1>Program schedule</h1>
+            <p>Changes here update the public schedule and the on-air clock.</p>
+        </div>
+        <a class="play-btn admin-action-btn" href="{{ path('admin_schedule_new') }}">Add a show</a>
+    </header>
+    <nav class="admin-tabs" aria-label="Board sections">
+        <a href="{{ path('admin_dashboard') }}">Overview</a>
+        <a class="is-active" href="{{ path('admin_schedule') }}">Schedule</a>
+        <a href="{{ path('admin_live') }}">Facebook Live</a>
+        <a href="{{ path('admin_team') }}">On-air team</a>
+    </nav>
+    {% if not storageReady %}
+        <article class="admin-panel">
+            <p>The schedule tables are not in the database yet. Run <code>php bin/console doctrine:migrations:migrate</code>, then reload this page.</p>
+        </article>
+    {% else %}
+        <article class="admin-panel" style="margin-bottom: 0.85rem;" data-controller="admin-table">
+            <div class="admin-table-tools">
+                <label class="admin-table-search">
+                    <input type="search" placeholder="Search shows or hosts" data-admin-table-target="query" data-action="input->admin-table#filter">
+                </label>
+                <label class="admin-table-filter">
+                    <span class="visually-hidden">Host</span>
+                    <select data-admin-table-target="select" data-admin-table-filter="host" data-action="change->admin-table#filter">
+                        <option value="">All hosts</option>
+                        {% for name in slots|reduce((names, slot) => slot.hostName in names ? names : names|merge([slot.hostName]), []) %}
+                            <option value="{{ name }}">{{ name }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label class="admin-table-filter">
+                    <span class="visually-hidden">Day</span>
+                    <select data-admin-table-target="select" data-admin-table-filter="day" data-action="change->admin-table#filter">
+                        <option value="">All days</option>
+                        <option value="1">Monday</option>
+                        <option value="2">Tuesday</option>
+                        <option value="3">Wednesday</option>
+                        <option value="4">Thursday</option>
+                        <option value="5">Friday</option>
+                        <option value="6">Saturday</option>
+                        <option value="7">Sunday</option>
+                    </select>
+                </label>
+            </div>
+            <p class="admin-table-empty" data-admin-table-target="empty" hidden>No shows match that search.</p>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Show</th>
+                        <th>Host</th>
+                        <th>Days</th>
+                        <th>Window</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for slot in slots %}
+                        <tr data-admin-table-target="row" data-search="{{ slot.title }} {{ slot.hostName }} {{ slot.genre }} {{ slot.weekdayLabel }}" data-host="{{ slot.hostName }}" data-day="{{ slot.weekdays|join(',') }}">
+                            <td>{{ slot.title }}</td>
+                            <td>{{ slot.hostName }}</td>
+                            <td>{{ slot.weekdayLabel }}</td>
+                            <td>{{ slot.windowLabel }}</td>
+                            <td>
+                                <div class="admin-row-actions">
+                                    <a class="admin-btn admin-btn--edit" href="{{ path('admin_schedule_edit', {id: slot.id}) }}">Edit</a>
+                                    <form method="post" action="{{ path('admin_schedule_delete', {id: slot.id}) }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete-slot-' ~ slot.id) }}">
+                                        <button class="admin-btn admin-btn--danger" type="submit">Remove</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="5">No shows on the clock yet.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </article>
+        <p class="admin-panel-footer"><a class="admin-btn admin-btn--view" href="{{ path('schedule') }}">View the public schedule</a></p>
+    {% endif %}
+{% endblock %}

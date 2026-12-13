@@ -1,0 +1,80 @@
+.schedule-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.day-board,
+.schedule-day ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.schedule-day li {
+    display: grid;
+    grid-template-columns: 7.2rem 0.7rem minmax(0, 1fr);
+    column-gap: 0.85rem;
+    row-gap: 0.15rem;
+    align-items: center;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.schedule-time {
+    grid-row: 1 / span 2;
+    color: var(--muted);
+}
+
+.schedule-swatch {
+    grid-row: 1 / span 2;
+    width: 0.7rem;
+    height: 2.6rem;
+    justify-self: center;
+    border-radius: 0.45rem;
+    background: var(--slot-accent, #d5d0c6);
+}
+
+.schedule-day strong {
+    grid-column: 3;
+}
+
+.schedule-day em {
+    grid-column: 3;
+    color: var(--muted);
+    font-style: normal;
+}
+
+.schedule-day h2 span,
+.flash {
+    color: var(--gold);
+    font-size: 0.85rem;
+}
+
+.schedule-day.is-today {
+    outline: 2px solid var(--gold);
+}
+
+.schedule-day li.is-live strong::after {
+    content: "On now";
+    margin-left: 0.55rem;
+    color: var(--red);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+    .schedule-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .schedule-day li {
+        grid-template-columns: 6.5rem 0.55rem minmax(0, 1fr);
+        column-gap: 0.65rem;
+        align-items: start;
+    }
+
+    .schedule-day strong,
+    .schedule-day em {
+        overflow-wrap: anywhere;
+    }
+}

@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/team.css') }}?v=2.8">
+{% endblock %}
+
+{% block title %}On-air Team — Power 91{% endblock %}
+
+{% block body %}
+<section class="page-hero">
+    <div class="shell">
+        <p class="eyebrow">The voices</p>
+        <h1>Hosts who can let a record breathe</h1>
+        <p class="lede">Power 91 is a variety station, which only works if the people on the mic know when to talk and when to get out of the way.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="shell host-grid">
+        {% for host in hosts %}
+            {% set tag = host.id ? 'a' : 'article' %}
+            <{{ tag }} class="host-card" style="--host-accent: {{ host.accent }}"{% if host.id %} href="{{ path('team_show', {id: host.id}) }}"{% endif %}>
+                <div class="host-card__frame">
+                <div class="host-card__main">
+                    {% if host.photoPath %}
+                        <div class="host-photo">
+                            <img src="{{ asset(host.photoPath) }}" alt="">
+                        </div>
+                    {% else %}
+                        <span class="avatar avatar--lg" style="--accent: {{ host.accent }}">{{ host.initials }}</span>
+                    {% endif %}
+                    <p class="eyebrow">{{ host.role }}</p>
+                    <h2>{{ host.name }}</h2>
+                    <p class="host-card__initials">{{ host.initials }}</p>
+                    <p class="muted">{{ host.show }}</p>
+                </div>
+                <span class="host-card__accent" aria-hidden="true"></span>
+                </div>
+                {% if host.number is not null %}
+                    <span class="host-card__number" style="color: {{ host.accent }}" aria-hidden="true">{{ host.number }}</span>
+                {% endif %}
+            </{{ tag }}>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+
+###> symfony/framework-bundle ###
+/.env.local
+/.env
+/.env.dev
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+###< symfony/framework-bundle ###
+
+###> phpunit/phpunit ###
+/phpunit.xml
+/.phpunit.cache/
+###< phpunit/phpunit ###
+
+###> symfony/asset-mapper ###
+/public/assets/
+/public/media/news/*
+!/public/media/news/.gitkeep
+/public/media/hosts/*
+!/public/media/hosts/.gitkeep
+/public/media/lost-found/*
+!/public/media/lost-found/.gitkeep
+/assets/vendor/
+###< symfony/asset-mapper ###
+
+/tools/devtunnel.exe

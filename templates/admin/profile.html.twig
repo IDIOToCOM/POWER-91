@@ -1,0 +1,17 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Profile{% endblock %}
+
+{% block admin %}
+    <header class="admin-top">
+        <div>
+            <h1>Profile</h1>
+            <p>This is the account you use to sign in to the studio board.</p>
+        </div>
+    </header>
+    <article class="admin-panel admin-form-panel admin-form-panel--summary">
+        <p class="admin-form-preview__label">Signed in as</p>
+        <strong>{{ adminUsername }}</strong>
+        <p class="admin-kicker">Studio admin</p>
+    </article>
+{% endblock %}
